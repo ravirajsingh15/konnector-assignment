@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Voice Transcription App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #4f46e5;
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 20px;
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .start-btn {
+      background-color: #10b981;
+      color: white;
+    }
+    .start-btn:hover {
+      background-color: #059669;
+    }
+
+    .stop-btn {
+      background-color: #ef4444;
+      color: white;
+    }
+    .stop-btn:hover {
+      background-color: #b91c1c;
+    }
+
+    .section {
+      margin-bottom: 20px;
+    }
+
+    .section-header {
+      font-weight: bold;
+      font-size: 18px;
+      color: #374151;
+      margin-bottom: 5px;
+    }
+
+    .text-block {
+      padding: 10px;
+      background: #f9fafb;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      min-height: 60px;
+      white-space: pre-wrap;
+      color: #111827;
+    }
+
+  </style>
+</head>
+<body>
+
+<h1>🎤 Voice Transcription App</h1>
+
+<div class="container" data-controller="recorder">
+
+  <div class="button-group">
+    <button class="start-btn" data-recorder-target="startBtn" data-action="recorder#start">Start Listening</button>
+    <button class="stop-btn" data-recorder-target="stopBtn" data-action="recorder#stop" disabled>Stop Listening</button>
+  </div>
+
+  <div class="section">
+  <div class="section-header">Full Transcription:</div>
+  <p class="text-block" data-recorder-target="fullTranscription">Not recording</p>
+</div>
+
+
+  <div class="section">
+    <div class="section-header">Summary:</div>
+    <p class="text-block" data-recorder-target="summary"></p>
+  </div>
+
+</div>
+
+</body>
+</html>
