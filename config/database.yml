@@ -1,0 +1,21 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: localhost
+  username: voice_user
+  password: ravi
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: voice_transcription_development
+
+test:
+  <<: *default
+  database: voice_transcription_test
+
+production:
+  <<: *default
+  database: voice_transcription_production
+  username: voice_user
+  password: <%= ENV['VOICE_DB_PASSWORD'] %>  # Use ENV variable in production
